@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第5课 数据获取 · 四年级信息科技</title>
+<style>
+  :root {
+    --orange: #f59e0b;
+    --orange-dark: #d97706;
+    --blue: #3b82f6;
+    --blue-dark: #2563eb;
+    --green: #10b981;
+    --red: #ef4444;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --bg: #fffbeb;
+    --card: #ffffff;
+    --line: #fde68a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  /* ===== 顶部 ===== */
+  header {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #fff;
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+  header .lesson-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.25);
+    border-radius: 999px;
+    padding: 2px 16px;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  header h1 { font-size: 34px; letter-spacing: 2px; }
+  header p { opacity: .92; margin-top: 4px; font-size: 15px; }
+  /* 时间安排条 */
+  .timeline {
+    display: flex;
+    max-width: 960px;
+    margin: 14px auto 0;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .timeline div {
+    padding: 8px 4px;
+    text-align: center;
+    color: #fff;
+  }
+  /* ===== 导航 ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 2px solid var(--line);
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    z-index: 50;
+    flex-wrap: wrap;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #fef3c7;
+    transition: .2s;
+  }
+  nav a:hover { background: var(--orange); color: #fff; }
+  nav a .t { color: var(--orange-dark); font-weight: bold; margin-left: 4px; }
+  nav a:hover .t { color: #fff; }
+  /* ===== 主体 ===== */
+  main { max-width: 960px; margin: 0 auto; padding: 26px 18px 60px; }
+  section { margin-bottom: 46px; scroll-margin-top: 70px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-num {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--orange);
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-head h2 { font-size: 24px; }
+  .sec-head .time-badge {
+    margin-left: auto;
+    background: #fff;
+    border: 2px solid var(--orange);
+    color: var(--orange-dark);
+    font-weight: bold;
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 6px rgba(217,119,6,.06);
+  }
+  .teacher-tip {
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: #1d4ed8;
+    margin-bottom: 14px;
+  }
+  /* ===== 导入环节 ===== */
+  .devices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .device {
+    background: #fef9c3;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 18px;
+    text-align: center;
+    font-size: 15px;
+  }
+  .device .emoji { font-size: 34px; display: block; }
+  .device input {
+    width: 70px;
+    border: none;
+    border-bottom: 2px solid var(--orange);
+    background: transparent;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--orange-dark);
+    outline: none;
+  }
+  /* ===== 四种方法 ===== */
+  .methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .method {
+    border-radius: 14px;
+    padding: 18px;
+    color: #fff;
+  }
+  .method h3 { font-size: 19px; margin-bottom: 6px; }
+  .method p { font-size: 14px; opacity: .95; }
+  .method .ex {
+    margin-top: 10px;
+    background: rgba(255,255,255,.2);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .m1 { background: #3b82f6; } .m2 { background: #f59e0b; }
+  .m3 { background: #8b5cf6; } .m4 { background: #10b981; }
+  /* ===== 连连看 ===== */
+  .match-wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .match-col { flex: 1; min-width: 260px; }
+  .match-col h4 { text-align: center; margin-bottom: 10px; color: var(--muted); }
+  .match-item {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 14.5px;
+    transition: .15s;
+    user-select: none;
+  }
+  .match-item:hover { border-color: var(--orange); }
+  .match-item.sel { border-color: var(--blue); background: #dbeafe; }
+  .match-item.ok { border-color: var(--green); background: #d1fae5; cursor: default; }
+  .match-item.bad { border-color: var(--red); background: #fee2e2; }
+  #matchMsg { text-align: center; font-weight: bold; margin-top: 8px; min-height: 24px; }
+  /* ===== 步骤 ===== */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    width: 36px; height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-body h4 { font-size: 17px; }
+  .step-body p { font-size: 14.5px; color: #475569; }
+  /* 示例问卷 */
+  .paper {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    max-width: 560px;
+    margin: 14px auto;
+    padding: 20px 26px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    font-size: 14.5px;
+  }
+  .paper h4 { text-align: center; font-size: 17px; margin-bottom: 4px; }
+  .paper .intro { font-size: 12.5px; color: var(--muted); border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 8px; }
+  .paper label { display: block; margin: 7px 0 2px; font-weight: bold; }
+  .paper .opts { color: #475569; font-size: 13.5px; }
+  /* 想一想 */
+  .think { background: #fef3c7; border-left: 5px solid var(--orange); }
+  .reveal-btn {
+    background: var(--orange);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .reveal-btn:hover { background: var(--orange-dark); }
+  #thinkAnswer { display: none; margin-top: 10px; font-size: 14.5px; }
+  /* ===== 小问卷体验 ===== */
+  .quiz-form label { display: block; font-weight: bold; margin: 12px 0 4px; }
+  .quiz-form select, .quiz-form input[type=number] {
+    padding: 6px 10px;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+  }
+  .quiz-form button {
+    margin-top: 16px;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 26px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .quiz-form button:hover { background: var(--blue-dark); }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+  .bar-row .lbl { width: 110px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f1f5f9; border-radius: 6px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--blue); border-radius: 6px; transition: .5s; min-width: 2px; }
+  .bar-row .val { width: 40px; font-weight: bold; color: var(--blue-dark); }
+  .danger-row .bar-fill { background: var(--red); }
+  .danger-row .val { color: var(--red); }
+  .reset-link { font-size: 12.5px; color: var(--muted); cursor: pointer; text-decoration: underline; margin-top: 8px; display: inline-block; }
+  /* ===== 抢答练习 ===== */
+  .q-card { margin-bottom: 18px; }
+  .q-card .q-title { font-weight: bold; font-size: 16.5px; margin-bottom: 10px; }
+  .q-card .q-title .qno {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 6px;
+    padding: 0 8px;
+    margin-right: 8px;
+    font-size: 14px;
+  }
+  .opt {
+    display: block;
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .15s;
+  }
+  .opt:hover { border-color: var(--orange); }
+  .opt.correct { border-color: var(--green); background: #d1fae5; }
+  .opt.wrong { border-color: var(--red); background: #fee2e2; }
+  .opt.dim { opacity: .55; }
+  .q-exp { display: none; font-size: 13.5px; color: var(--muted); background: #f8fafc; border-radius: 8px; padding: 8px 12px; margin-top: 6px; }
+  #scoreBox {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    background: #fff;
+    border: 2px dashed var(--orange);
+    border-radius: 12px;
+    padding: 14px;
+    display: none;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="lesson-tag">四年级信息科技 · 第一单元 泛在的数据</div>
+  <h1>第 5 课 数据获取</h1>
+  <p>数据获取的方法 · 问卷调查的基本步骤 ｜ 课时：40 分钟</p>
+  <div class="timeline">
+    <div style="flex:5; background:#3b82f6;">① 情境导入 5′</div>
+    <div style="flex:10; background:#f59e0b;">② 获取方法 10′</div>
+    <div style="flex:12; background:#8b5cf6;">③ 问卷调查 12′</div>
+    <div style="flex:10; background:#10b981;">④ 动手体验 10′</div>
+    <div style="flex:3; background:#ef4444;">⑤ 小结 3′</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#s1">导入<span class="t">5′</span></a>
+  <a href="#s2">获取方法<span class="t">10′</span></a>
+  <a href="#s3">问卷调查<span class="t">12′</span></a>
+  <a href="#s4">动手体验<span class="t">10′</span></a>
+  <a href="#s5">抢答小结<span class="t">3′</span></a>
+</nav>
+
+<main>
+
+<!-- ============ 环节1 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <h2>情境导入：设备用了多久？</h2>
+    <div class="time-badge">约 5 分钟</div>
+  </div>
+  <div class="teacher-tip">👩‍🏫 教师提示：先抛出课本讨论题——"身边的数字设备不断增多，人们往往忽视了数字设备的使用时间。如何获取设备使用时间的数据，从而合理安排使用时间？"让学生自由发言 2~3 人，再请学生上台把"猜"的分钟数填进方框。</div>
+  <div class="card">
+    <p style="text-align:center; font-size:16px;">小明一天使用的数字设备时间，<b>你来猜一猜、填一填</b>（单位：分钟）：</p>
+    <div class="devices">
+      <div class="device"><span class="emoji">📺</span>电视<input type="number" min="0" placeholder="？">分钟</div>
+      <div class="device"><span class="emoji">📱</span>手机<input type="number" min="0" placeholder="？">分钟</div>
+      <div class="device"><span class="emoji">💻</span>电脑<input type="number" min="0" placeholder="？">分钟</div>
+      <div class="device"><span class="emoji">⌚</span>手表<input type="number" min="0" placeholder="？">分钟</div>
+      <div class="device"><span class="emoji">📔</span>平板<input type="number" min="0" placeholder="？">分钟</div>
+    </div>
+    <p style="margin-top:16px; text-align:center; font-size:15px;">
+      ❓ 大家填的数字<b style="color:var(--orange-dark)">一样吗？</b>
+      猜出来的数据可靠吗？——要拿到<b style="color:var(--orange-dark)">准确的数据</b>，得靠科学的<b style="color:var(--orange-dark)">数据获取</b>方法。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 环节2 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <h2>建构：数据获取的四种方法</h2>
+    <div class="time-badge">约 10 分钟</div>
+  </div>
+  <div class="card" style="margin-bottom:14px;">
+    <p style="font-size:15.5px;">数据在各领域都有着十分重要的作用，获取数据的方法有很多，可以根据<b>需要</b>灵活选择：</p>
+    <div class="methods" style="margin-top:12px;">
+      <div class="method m1"><h3>✍️ 现场记录</h3><p>在现场边观察边把数据记下来。</p><div class="ex">例：观察同学做题时间并记录</div></div>
+      <div class="method m2"><h3>📋 问卷调查</h3><p>设计问题，请很多人来回答。</p><div class="ex">例：全班设备使用情况问卷</div></div>
+      <div class="method m3"><h3>🌐 网络获取</h3><p>从网站、数据平台查找已有数据。</p><div class="ex">例：上网查空气质量数据</div></div>
+      <div class="method m4"><h3>📟 设备采集</h3><p>用传感器等设备自动收集数据。</p><div class="ex">例：门禁刷卡、智能手环计步</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:10px;">🎮 连连看：下面的场景用的是哪种方法？</h3>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">先点左边的场景，再点右边对应的方法。配对成功会变绿哦！</p>
+    <div class="match-wrap">
+      <div class="match-col" id="scenarios">
+        <h4>场景</h4>
+        <div class="match-item" data-m="1">🏥 医院里，护士每小时记录一次病人的体温</div>
+        <div class="match-item" data-m="2">📝 老师发了一张表格，请大家填写课后阅读时间</div>
+        <div class="match-item" data-m="3">🔎 小明在气象网站上查到杭州昨天的降雨量</div>
+        <div class="match-item" data-m="4">🏃 智能手环自动记录了主人今天走了 8000 步</div>
+      </div>
+      <div class="match-col" id="answers">
+        <h4>方法</h4>
+        <div class="match-item" data-m="1">✍️ 现场记录</div>
+        <div class="match-item" data-m="2">📋 问卷调查</div>
+        <div class="match-item" data-m="3">🌐 网络获取</div>
+        <div class="match-item" data-m="4">📟 设备采集</div>
+      </div>
+    </div>
+    <div id="matchMsg"></div>
+  </div>
+</section>
+
+<!-- ============ 环节3 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <h2>深入：问卷调查怎么做？</h2>
+    <div class="time-badge">约 12 分钟</div>
+  </div>
+  <div class="card steps" style="margin-bottom:14px;">
+    <p style="margin-bottom:12px; font-size:15.5px;">问卷调查是一种有效的数据收集方法，主要分三步：</p>
+    <div class="step">
+      <div class="step-body">
+        <h4>设计调查问题</h4>
+        <p>根据调查内容设计多个便于回答的问题，问题要<b>具体、明确</b>，最好是一系列<b>选择题或问答题</b>。比如调查设备使用情况，可以从年级、性别、使用时长等方面考虑。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-body">
+        <h4>制作调查问卷</h4>
+        <p>问卷应包含<b>调查目的、调查说明、调查内容</b>，语句通顺、排版整齐。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-body">
+        <h4>开展问卷调查</h4>
+        <p>关注<b>调查对象</b>和<b>数据采集质量</b>，可以选择实地访问或网络问卷，以便获取准确的数据。</p>
+      </div>
+    </div>
+  </div>
+  <div class="teacher-tip">👩‍🏫 教师提示：结合课本第 20 页的《学生数字设备使用情况调查问卷》，请学生找一找：问卷由哪几部分组成？哪些是选择题？问题问得清不清楚？</div>
+  <div class="card think">
+    <h3>💭 想一想</h3>
+    <p style="margin-top:6px;">调查日期不同，如<b>周一</b>或<b>周六</b>，会导致调查数据的分析结果存在偏差。你将如何更正？</p>
+    <button class="reveal-btn" onclick="revealAnswer()">点击看参考答案</button>
+    <div id="thinkAnswer">
+      ✔ 可以选择多个不同的日期分别调查（如工作日和周末各调查一次），<b>重复调查、对比数据</b>，或者统一规定同一个调查日期，让数据具有可比性，减少偏差。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 环节4 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <h2>动手体验：我来做一次问卷</h2>
+    <div class="time-badge">约 10 分钟</div>
+  </div>
+  <div class="teacher-tip">👩‍🏫 教师提示：这就是课本"试一试"的模拟版。同桌两人一组：一人先填写下面的问卷，另一人观察填写过程。填完后看汇总图，说说哪个设备"霸占"了大家的时间。想清零重来，点"重置数据"即可（数据保存在本机浏览器里）。</div>
+  <div class="card">
+    <div class="paper quiz-form">
+      <h4>学生数字设备使用情况调查问卷</h4>
+      <p class="intro">为了更好地了解同学们使用数字设备的情况，用好并管理好设备，特设计此问卷。希望同学们认真填写，感谢你的参与！</p>
+      <label>1. 你的年级是？</label>
+      <select id="fqGrade">
+        <option value="三年级">三年级</option>
+        <option value="四年级" selected>四年级</option>
+        <option value="五年级">五年级</option>
+        <option value="六年级">六年级</option>
+      </select>
+      <label>2. 你最常用的设备是？</label>
+      <select id="fqDevice">
+        <option value="手机">📱 手机</option>
+        <option value="电脑">💻 电脑</option>
+        <option value="电视">📺 电视</option>
+        <option value="平板">📔 平板</option>
+      </select>
+      <label>3. 今天使用该设备大约多少分钟？</label>
+      <input type="number" id="fqMinutes" min="0" max="600" placeholder="如 30">
+      <button onclick="submitQuiz()">提交问卷 ✅</button>
+    </div>
+    <div style="margin-top:20px;">
+      <h3 style="margin-bottom:6px;">📊 班级汇总（每种设备的平均使用分钟数）</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">提交一份问卷，柱子就会更新；红色柱子表示平均时长超过 60 分钟，需要提醒控制使用时间。</p>
+      <div id="barChart"></div>
+      <span class="reset-link" onclick="resetData()">重置数据</span>
+      <p id="quizHint" style="margin-top:8px; font-weight:bold; color:var(--green);"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 环节5 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <h2>课堂抢答 & 小结</h2>
+    <div class="time-badge">约 3 分钟</div>
+  </div>
+  <div class="teacher-tip">👩‍🏫 教师提示：全班抢答，答对的小组加 1 分。最后齐读小结：获取数据有方法——现场记录、问卷调查、网络获取、设备采集；做问卷分三步——设计问题、制作问卷、开展调查。</div>
+  <div class="card" id="quizArea">
+    <div class="q-card" data-a="1">
+      <div class="q-title"><span class="qno">第1题</span>想了解全班同学每天阅读的时间，最合适的方法是？</div>
+      <div class="opt" data-ok="0">🌐 上网随便搜一个</div>
+      <div class="opt" data-ok="1">📋 发放调查问卷</div>
+      <div class="opt" data-ok="0">📟 用门禁刷卡采集</div>
+      <div class="q-exp">✔ 调查"人"的情况，问卷调查最合适。</div>
+    </div>
+    <div class="q-card" data-a="1">
+      <div class="q-title"><span class="qno">第2题</span>智能手环自动记录心率数据，属于哪种获取方法？</div>
+      <div class="opt" data-ok="0">✍️ 现场记录</div>
+      <div class="opt" data-ok="1">📟 设备采集</div>
+      <div class="opt" data-ok="0">🌐 网络获取</div>
+      <div class="q-exp">✔ 传感器设备自动收集数据，就是设备采集。</div>
+    </div>
+    <div class="q-card" data-a="1">
+      <div class="q-title"><span class="qno">第3题</span>制作调查问卷时，下面哪项<b>不需要</b>？</div>
+      <div class="opt" data-ok="0">调查目的</div>
+      <div class="opt" data-ok="1">同学的考试成绩</div>
+      <div class="opt" data-ok="0">调查说明和问题</div>
+      <div class="q-exp">✔ 问卷要有调查目的、调查说明、调查内容，跟成绩没关系。</div>
+    </div>
+    <div class="q-card" data-a="1">
+      <div class="q-title"><span class="qno">第4题</span>设计调查问题时，问题应该做到？</div>
+      <div class="opt" data-ok="1">具体、明确、便于回答</div>
+      <div class="opt" data-ok="0">越难越好，显得专业</div>
+      <div class="opt" data-ok="0">一次问几十个问题</div>
+      <div class="q-exp">✔ 问题要具体明确，最好是一系列选择题或问答题，数量要适中。</div>
+    </div>
+    <div id="scoreBox"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>四年级信息科技 · 第5课《数据获取》课件页 · 数据保存在本机浏览器，不上传</footer>
+
+<script>
+/* ===== 想一想 ===== */
+function revealAnswer() {
+  document.getElementById('thinkAnswer').style.display = 'block';
+}
+
+/* ===== 连连看 ===== */
+let selS = null;
+document.querySelectorAll('#scenarios .match-item').forEach(el => {
+  el.addEventListener('click', () => {
+    if (el.classList.contains('ok')) return;
+    document.querySelectorAll('#scenarios .match-item').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+    selS = el;
+  });
+});
+document.querySelectorAll('#answers .match-item').forEach(el => {
+  el.addEventListener('click', () => {
+    if (!selS || el.classList.contains('ok')) return;
+    const msg = document.getElementById('matchMsg');
+    if (el.dataset.m === selS.dataset.m) {
+      el.classList.add('ok'); selS.classList.remove('sel'); selS.classList.add('ok'); selS = null;
+      msg.style.color = 'var(--green)';
+      msg.textContent = '🎉 配对成功！还剩 ' + document.querySelectorAll('#scenarios .match-item:not(.ok)').length + ' 组';
+      if (!document.querySelector('#scenarios .match-item:not(.ok)')) msg.textContent = '🎉 全部配对成功，你太棒了！';
+    } else {
+      el.classList.add('bad');
+      setTimeout(() => el.classList.remove('bad'), 500);
+      msg.style.color = 'var(--red)';
+      msg.textContent = '❌ 再想一想，这个场景数据是怎么来的？';
+    }
+  });
+});
+
+/* ===== 小问卷 & 汇总 ===== */
+const KEY = 'quiz5_data';
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+  catch(e) { return []; }
+}
+function submitQuiz() {
+  const dev = document.getElementById('fqDevice').value;
+  const min = parseInt(document.getElementById('fqMinutes').value, 10);
+  if (isNaN(min) || min < 0) { alert('请先填写今天使用该设备的时间（分钟）'); return; }
+  const grade = document.getElementById('fqGrade').value;
+  const data = loadData();
+  data.push({ grade, dev, min });
+  localStorage.setItem(KEY, JSON.stringify(data));
+  document.getElementById('quizHint').textContent = '✅ 提交成功！你是第 ' + data.length + ' 位受访者。';
+  renderChart();
+  document.getElementById('fqMinutes').value = '';
+}
+function renderChart() {
+  const data = loadData();
+  const devs = ['手机', '电脑', '电视', '平板'];
+  const chart = document.getElementById('barChart');
+  if (!data.length) {
+    chart.innerHTML = '<p style="color:var(--muted); font-size:14px;">还没有数据，快来提交第一份问卷吧！</p>';
+    return;
+  }
+  const max = Math.max(...devs.map(d => {
+    const arr = data.filter(x => x.dev === d);
+    return arr.length ? arr.reduce((s, x) => s + x.min, 0) / arr.length : 0;
+  }), 1);
+  chart.innerHTML = devs.map(d => {
+    const arr = data.filter(x => x.dev === d);
+    const avg = arr.length ? arr.reduce((s, x) => s + x.min, 0) / arr.length : 0;
+    const pct = Math.round(avg / max * 100);
+    const danger = avg > 60 ? ' danger-row' : '';
+    return `<div class="bar-row${danger}"><span class="lbl">${d}（${arr.length}人）</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span class="val">${Math.round(avg)}′</span></div>`;
+  }).join('');
+}
+function resetData() {
+  localStorage.removeItem(KEY);
+  renderChart();
+  document.getElementById('quizHint').textContent = '已重置，可以重新开始调查。';
+}
+renderChart();
+
+/* ===== 抢答练习 ===== */
+let answered = 0, correct = 0;
+const total = document.querySelectorAll('.q-card').length;
+document.querySelectorAll('.q-card').forEach(card => {
+  card.querySelectorAll('.opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      answered++;
+      card.querySelectorAll('.opt').forEach(o => {
+        o.classList.add('dim');
+        if (o.dataset.ok === '1') o.classList.add('correct');
+      });
+      if (opt.dataset.ok === '1') { correct++; opt.classList.remove('dim'); }
+      else { opt.classList.remove('dim'); opt.classList.add('wrong'); }
+      card.querySelector('.q-exp').style.display = 'block';
+      if (answered === total) {
+        const box = document.getElementById('scoreBox');
+        box.style.display = 'block';
+        box.innerHTML = correct === total
+          ? `🏆 满分！${correct}/${total}，你们组太厉害了！`
+          : `本组成绩：${correct} / ${total}，答错的题看解析再想一想～`;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
